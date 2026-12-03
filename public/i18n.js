@@ -9,7 +9,10 @@ window.T = {
     sefer: "Asistente AI para Product Managers de Odoo. Envuelve Claude Code CLI tras un chat web read-only para que perfiles no técnicos puedan consultar configs, código y logs en lenguaje natural.",
     magi: "App Android del proyecto Yostesis-MAGI.",
     elcarro: "Diario de gimnasio con nombre de carta del tarot. Apuntas pesos y repeticiones, te avisa de los récords y dibuja el progreso de cada ejercicio. Multiusuario, con registro por invitación.",
-    hosted: "desplegado en sachielNode"
+    waiting: `¡<a href="https://accelio.bandcamp.com/" target="_blank" rel="noopener">Accelio</a> me ha dicho que sí! Evergreen y Soundboy, muy pronto :P`,
+    play: "Poner música",
+    pause: "Pausar música",
+    hosted: "desplegado en AraelDogma"
   },
   en: {
     status: "available for work",
@@ -21,7 +24,10 @@ window.T = {
     sefer: "AI assistant for Odoo Product Managers. Wraps the Claude Code CLI behind a read-only web chat so non-technical users can query configs, code and logs in natural language.",
     magi: "Android app for the Yostesis-MAGI project.",
     elcarro: "Gym log named after a tarot card. Track weights and reps, get told when you break a record, and see each exercise charted over time. Multi-user, with invite-only sign-up.",
-    hosted: "deployed on sachielNode"
+    waiting: `<a href="https://accelio.bandcamp.com/" target="_blank" rel="noopener">Accelio</a> said yes! Evergreen and Soundboy coming soon :P`,
+    play: "Play music",
+    pause: "Pause music",
+    hosted: "deployed on AraelDogma"
   },
   ca: {
     status: "disponible per a projectes",
@@ -33,6 +39,9 @@ window.T = {
     sefer: "Assistent AI per a Product Managers d'Odoo. Embolcalla el Claude Code CLI darrere d'un xat web read-only perquè perfils no tècnics puguin consultar configs, codi i logs en llenguatge natural.",
     magi: "App Android del projecte Yostesis-MAGI.",
     elcarro: "Diari de gimnàs amb nom de carta del tarot. Apuntes pesos i repeticions, t'avisa dels rècords i dibuixa el progrés de cada exercici. Multiusuari, amb registre per invitació.",
-    hosted: "desplegat a sachielNode"
+    waiting: `<a href="https://accelio.bandcamp.com/" target="_blank" rel="noopener">Accelio</a> m'ha dit que sí! Evergreen i Soundboy, ben aviat :P`,
+    play: "Posar música",
+    pause: "Aturar música",
+    hosted: "desplegat a AraelDogma"
   }
 };

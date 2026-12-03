@@ -1,3 +1,73 @@
+// --- música ---
+const track = document.querySelector("#track");
+const playBtn = document.querySelector(".play");
+
+function labelPlay() {
+  const t = window.T[document.documentElement.lang] || window.T.es;
+  playBtn.textContent = track.paused ? "▶" : "❚❚";
+  playBtn.setAttribute("aria-label", track.paused ? t.play : t.pause);
+}
+
+(() => {
+  let ctx, analyser, bins;
+
+  // scene.js lo usa para mover los edificios con los graves
+  window.music = {
+    playing: false,
+    bass() {
+      if (!analyser || track.paused) return 0;
+      analyser.getByteFrequencyData(bins);
+      return Math.max(0, (bins[0] + bins[1]) / 510 - .6) / .4;
+    }
+  };
+
+  // solo se conecta con el audio ya en marcha: con el contexto suspendido no se oiría nada
+  function connect() {
+    if (analyser) return;
+    try {
+      ctx = ctx || new AudioContext();
+      ctx.resume().then(() => {
+        if (analyser || ctx.state !== "running") return;
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 256;
+        analyser.smoothingTimeConstant = .5;
+        bins = new Uint8Array(analyser.frequencyBinCount);
+        ctx.createMediaElementSource(track).connect(analyser);
+        analyser.connect(ctx.destination);
+      });
+    } catch (e) { /* suena igual, sin mover la ciudad */ }
+  }
+
+  const remember = v => { try { localStorage.setItem("music", v); } catch (e) {} };
+  const wanted = (() => { try { return localStorage.getItem("music") !== "off"; } catch (e) { return true; } })();
+
+  track.volume = .2;
+  ["play", "pause"].forEach(ev => track.addEventListener(ev, () => {
+    window.music.playing = !track.paused;
+    if (!track.paused) connect();
+    labelPlay();
+  }));
+
+  // el navegador puede bloquear el sonido hasta que se toque la página: entonces arranca al primer toque
+  const gestures = ["click", "keydown", "touchend"];
+  const stopWaiting = () => gestures.forEach(g => removeEventListener(g, firstTouch));
+  function firstTouch(e) {
+    if (e.target.closest && e.target.closest(".play")) return;
+    track.play().then(stopWaiting, () => {});
+  }
+
+  playBtn.addEventListener("click", () => {
+    stopWaiting();
+    if (track.paused) { remember("on"); track.play().catch(() => {}); }
+    else { remember("off"); track.pause(); }
+  });
+
+  if (wanted) {
+    gestures.forEach(g => addEventListener(g, firstTouch));
+    track.play().then(stopWaiting, () => {});
+  }
+})();
+
 // --- i18n ---
 function setLang(lang) {
   if (!window.T[lang]) lang = "es";
@@ -15,6 +85,7 @@ function setLang(lang) {
     b.classList.toggle("active", b.dataset.lang === lang);
   });
 
+  labelPlay();
   try { localStorage.setItem("lang", lang); } catch (e) {}
 }
 
