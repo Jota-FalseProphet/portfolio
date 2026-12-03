@@ -5,8 +5,8 @@ const SONGS = [
 ];
 const playBtn = document.querySelector(".play");
 
-// scene.js lo usa para que la ciudad vaya más rápido cuando suena;
-// YouTube no deja leer el audio, así que no hay graves que seguir
+// scene.js lo usa para mover la ciudad con los graves. YouTube no deja leer el audio,
+// así que salen ya medidos de bass.js, según el segundo por el que va el reproductor
 window.music = { playing: false, bass: () => 0 };
 
 function labelPlay() {
@@ -16,7 +16,9 @@ function labelPlay() {
 }
 
 (() => {
-  let yt;
+  let yt, graves = "";
+  window.music.bass = () => window.music.playing ? (graves[Math.floor(yt.getCurrentTime() * 30)] || 0) / 9 : 0;
+
   const remember = v => { try { localStorage.setItem("music", v); } catch (e) {} };
   const wanted = (() => { try { return localStorage.getItem("music") !== "off"; } catch (e) { return true; } })();
 
@@ -56,7 +58,10 @@ function labelPlay() {
           if (e.data === YT.PlayerState.PLAYING) {
             stopWaiting();
             const song = SONGS.find(s => e.target.getVideoUrl().includes(s.id));
-            if (song) document.querySelector(".song").textContent = song.title;
+            if (song) {
+              document.querySelector(".song").textContent = song.title;
+              graves = window.BASS[song.id] || "";
+            }
           }
           labelPlay();
         },

@@ -10,7 +10,7 @@ plus a WebGL scene for the chrome figures.
 - **Day / night themes** with a radial wipe transition between them.
 - **i18n** in Spanish, English and Catalan.
 - **WebGL background** (Three.js): chrome figures floating between glass
-  skyscrapers that speed up while the music plays. Falls back to the plain sky
+  skyscrapers that move with the bass of the music. Falls back to the plain sky
   when WebGL isn't available.
 - **Background music** at low volume, through the official YouTube player. If the browser blocks autoplay, it starts
   with the first click; pausing it is remembered.
@@ -29,6 +29,7 @@ public/
   app.js           i18n, theme, music, reveals, counters
   scene.js         WebGL buildings and chrome figures
   i18n.js          translations
+  bass.js          bass of each song over time (made with tools/bass.py)
   vendor/          three.module.js (self-hosted)
 docker-compose.yml  nginx:alpine serving public/
 nginx.conf
