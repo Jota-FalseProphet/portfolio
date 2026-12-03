@@ -9,7 +9,8 @@ window.T = {
     sefer: "Asistente AI para Product Managers de Odoo. Envuelve Claude Code CLI tras un chat web read-only para que perfiles no técnicos puedan consultar configs, código y logs en lenguaje natural.",
     magi: "App Android del proyecto Yostesis-MAGI.",
     elcarro: "Diario de gimnasio con nombre de carta del tarot. Apuntas pesos y repeticiones, te avisa de los récords y dibuja el progreso de cada ejercicio. Multiusuario, con registro por invitación.",
-    thanks: "suena con su permiso :P",
+    thanks: `suena con su permiso :P<br>más música suya en <a href="https://accelio.bandcamp.com/" target="_blank" rel="noopener">Bandcamp</a>, <a href="https://www.youtube.com/@AccelioMusic" target="_blank" rel="noopener">YouTube</a> y <a href="https://linktr.ee/accelio" target="_blank" rel="noopener">Linktree</a>`,
+    musicBy: "música de Accelio ↗",
     play: "Poner música",
     pause: "Pausar música",
     hosted: "desplegado en AraelDogma"
@@ -24,7 +25,8 @@ window.T = {
     sefer: "AI assistant for Odoo Product Managers. Wraps the Claude Code CLI behind a read-only web chat so non-technical users can query configs, code and logs in natural language.",
     magi: "Android app for the Yostesis-MAGI project.",
     elcarro: "Gym log named after a tarot card. Track weights and reps, get told when you break a record, and see each exercise charted over time. Multi-user, with invite-only sign-up.",
-    thanks: "playing with their permission :P",
+    thanks: `playing with their permission :P<br>more of their music on <a href="https://accelio.bandcamp.com/" target="_blank" rel="noopener">Bandcamp</a>, <a href="https://www.youtube.com/@AccelioMusic" target="_blank" rel="noopener">YouTube</a> and <a href="https://linktr.ee/accelio" target="_blank" rel="noopener">Linktree</a>`,
+    musicBy: "music by Accelio ↗",
     play: "Play music",
     pause: "Pause music",
     hosted: "deployed on AraelDogma"
@@ -39,7 +41,8 @@ window.T = {
     sefer: "Assistent AI per a Product Managers d'Odoo. Embolcalla el Claude Code CLI darrere d'un xat web read-only perquè perfils no tècnics puguin consultar configs, codi i logs en llenguatge natural.",
     magi: "App Android del projecte Yostesis-MAGI.",
     elcarro: "Diari de gimnàs amb nom de carta del tarot. Apuntes pesos i repeticions, t'avisa dels rècords i dibuixa el progrés de cada exercici. Multiusuari, amb registre per invitació.",
-    thanks: "sona amb el seu permís :P",
+    thanks: `sona amb el seu permís :P<br>més música seva a <a href="https://accelio.bandcamp.com/" target="_blank" rel="noopener">Bandcamp</a>, <a href="https://www.youtube.com/@AccelioMusic" target="_blank" rel="noopener">YouTube</a> i <a href="https://linktr.ee/accelio" target="_blank" rel="noopener">Linktree</a>`,
+    musicBy: "música d'Accelio ↗",
     play: "Posar música",
     pause: "Aturar música",
     hosted: "desplegat a AraelDogma"
