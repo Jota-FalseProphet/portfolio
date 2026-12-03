@@ -1,71 +1,71 @@
-// --- música ---
-const track = document.querySelector("#track");
+// --- música: reproductor oficial de YouTube ---
+const SONGS = [
+  { id: "vV5lPPXklbE", title: "Soundboy" },
+  { id: "Fm4okbKTThA", title: "Evergreen" },
+];
 const playBtn = document.querySelector(".play");
+
+// scene.js lo usa para que la ciudad vaya más rápido cuando suena;
+// YouTube no deja leer el audio, así que no hay graves que seguir
+window.music = { playing: false, bass: () => 0 };
 
 function labelPlay() {
   const t = window.T[document.documentElement.lang] || window.T.es;
-  playBtn.textContent = track.paused ? "▶" : "❚❚";
-  playBtn.setAttribute("aria-label", track.paused ? t.play : t.pause);
+  playBtn.textContent = window.music.playing ? "❚❚" : "▶";
+  playBtn.setAttribute("aria-label", window.music.playing ? t.pause : t.play);
 }
 
 (() => {
-  let ctx, analyser, bins;
-
-  // scene.js lo usa para mover los edificios con los graves
-  window.music = {
-    playing: false,
-    bass() {
-      if (!analyser || track.paused) return 0;
-      analyser.getByteFrequencyData(bins);
-      return Math.max(0, (bins[0] + bins[1]) / 510 - .6) / .4;
-    }
-  };
-
-  // solo se conecta con el audio ya en marcha: con el contexto suspendido no se oiría nada
-  function connect() {
-    if (analyser) return;
-    try {
-      ctx = ctx || new AudioContext();
-      ctx.resume().then(() => {
-        if (analyser || ctx.state !== "running") return;
-        analyser = ctx.createAnalyser();
-        analyser.fftSize = 256;
-        analyser.smoothingTimeConstant = .5;
-        bins = new Uint8Array(analyser.frequencyBinCount);
-        ctx.createMediaElementSource(track).connect(analyser);
-        analyser.connect(ctx.destination);
-      });
-    } catch (e) { /* suena igual, sin mover la ciudad */ }
-  }
-
+  let yt;
   const remember = v => { try { localStorage.setItem("music", v); } catch (e) {} };
   const wanted = (() => { try { return localStorage.getItem("music") !== "off"; } catch (e) { return true; } })();
-
-  track.volume = .2;
-  ["play", "pause"].forEach(ev => track.addEventListener(ev, () => {
-    window.music.playing = !track.paused;
-    if (!track.paused) connect();
-    labelPlay();
-  }));
 
   // el navegador puede bloquear el sonido hasta que se toque la página: entonces arranca al primer toque
   const gestures = ["click", "keydown", "touchend"];
   const stopWaiting = () => gestures.forEach(g => removeEventListener(g, firstTouch));
   function firstTouch(e) {
-    if (e.target.closest && e.target.closest(".play")) return;
-    track.play().then(stopWaiting, () => {});
+    if (!yt || (e.target.closest && e.target.closest(".play"))) return;
+    yt.playVideo();
   }
 
   playBtn.addEventListener("click", () => {
+    if (!yt) return;
     stopWaiting();
-    if (track.paused) { remember("on"); track.play().catch(() => {}); }
-    else { remember("off"); track.pause(); }
+    if (window.music.playing) { remember("off"); yt.pauseVideo(); }
+    else { remember("on"); yt.playVideo(); }
   });
 
-  if (wanted) {
-    gestures.forEach(g => addEventListener(g, firstTouch));
-    track.play().then(stopWaiting, () => {});
-  }
+  window.onYouTubeIframeAPIReady = () => {
+    new YT.Player("yt", {
+      host: "https://www.youtube-nocookie.com",
+      width: 200, height: 200,
+      videoId: SONGS[0].id,
+      playerVars: { playlist: SONGS.map(s => s.id).join(","), loop: 1, playsinline: 1, rel: 0 },
+      events: {
+        onReady(e) {
+          yt = e.target;
+          yt.setVolume(20);
+          if (wanted) {
+            gestures.forEach(g => addEventListener(g, firstTouch));
+            yt.playVideo();
+          }
+        },
+        onStateChange(e) {
+          if (e.data === YT.PlayerState.BUFFERING) return; // cargando: sigue como estaba
+          window.music.playing = e.data === YT.PlayerState.PLAYING;
+          if (e.data === YT.PlayerState.PLAYING) {
+            stopWaiting();
+            const song = SONGS.find(s => e.target.getVideoUrl().includes(s.id));
+            if (song) document.querySelector(".song").textContent = song.title;
+          }
+          labelPlay();
+        },
+      },
+    });
+  };
+  const api = document.createElement("script");
+  api.src = "https://www.youtube.com/iframe_api";
+  document.head.append(api);
 })();
 
 // --- i18n ---

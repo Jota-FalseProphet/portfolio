@@ -169,8 +169,8 @@ function start() {
     camera.rotation.y += (-px * .1 - camera.rotation.y) * .05;
     camera.rotation.x += (.06 - py * .06 - camera.rotation.x) * .05;
 
-    const W = H * camera.aspect, narrow = camera.aspect < .9;
-    const s = (narrow ? .6 : 1.25) * (1 + beat * .04), x = narrow ? W * .74 : Math.min(W * .84, 8.6);
+    const W = H * camera.aspect, narrow = canvas.clientWidth < 1280;
+    const s = (narrow ? .6 : 1.25) * (1 + beat * .04), x = narrow ? W * (camera.aspect < .9 ? .74 : .95) : Math.min(W * .84, 8.6);
     const bob = (f, p) => Math.sin(time * .7 * f + p) * .25;
     torus.position.set(x, H * (narrow ? .58 : .5) + bob(1, 0), 0);
     sphere.position.set(narrow ? W : -x, -H * .22 + bob(1.1, 1), 0);
