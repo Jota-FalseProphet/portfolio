@@ -25,7 +25,7 @@ window.T = {
     sefer: "AI assistant for Odoo Product Managers. Wraps the Claude Code CLI behind a read-only web chat so non-technical users can query configs, code and logs in natural language.",
     magi: "Android app for the Yostesis-MAGI project.",
     elcarro: "Gym log named after a tarot card. Track weights and reps, get told when you break a record, and see each exercise charted over time. Multi-user, with invite-only sign-up.",
-    thanks: `playing with their permission :P<br>more of their music on <a href="https://accelio.bandcamp.com/" target="_blank" rel="noopener">Bandcamp</a>, <a href="https://www.youtube.com/@AccelioMusic" target="_blank" rel="noopener">YouTube</a> and <a href="https://linktr.ee/accelio" target="_blank" rel="noopener">Linktree</a>`,
+    thanks: `playing with his permission :P<br>more of his music on <a href="https://accelio.bandcamp.com/" target="_blank" rel="noopener">Bandcamp</a>, <a href="https://www.youtube.com/@AccelioMusic" target="_blank" rel="noopener">YouTube</a> and <a href="https://linktr.ee/accelio" target="_blank" rel="noopener">Linktree</a>`,
     musicBy: "music by Accelio ↗",
     play: "Play music",
     pause: "Pause music",
